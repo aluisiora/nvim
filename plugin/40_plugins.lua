@@ -3,7 +3,10 @@ local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
 -- theme
 now(function()
   vim.pack.add({ "https://github.com/folke/tokyonight.nvim" })
-  vim.cmd[[colorscheme tokyonight-night]]
+  require("tokyonight").setup({
+    dim_inactive = true,
+  })
+  vim.cmd([[colorscheme tokyonight-night]])
 end)
 
 -- treesitter
